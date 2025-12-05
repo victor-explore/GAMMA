@@ -1,0 +1,553 @@
+{
+  "name": "AI Agents News - Gamma",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "AI Agents News Carousel",
+        "formDescription": "Generate AI agents news articles for social media carousels with Gamma.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Audience",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -1280,
+        256
+      ],
+      "id": "95652b3f-d909-4c05-8a66-3a283147ce1d",
+      "name": "On form submission",
+      "webhookId": "b66887f9-fbaf-4acb-9d5e-41d10a0159db"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        256
+      ],
+      "id": "93dc8ad5-bfb0-4c78-a349-c368b100b361",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "27042fb7-8b20-4e7a-8c31-b325abeceb63",
+              "name": "Title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "c14a1e74-ee5d-402a-8d58-5b68b60802f2",
+              "name": "Content",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "49df052d-1d67-413e-9286-cf833106c702",
+              "name": "URL",
+              "value": "={{ $json.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -624,
+        256
+      ],
+      "id": "3fd3ea67-76f0-4e5c-8f46-df452289ba3c",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        256
+      ],
+      "id": "a476e0df-467c-4c5e-969c-72cfae0bbe4a",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1hxC-sgFMQVzt3r3bKhSFZj7wy491pxtlxuDLJ3NbtJg",
+          "mode": "list",
+          "cachedResultName": "X Posts",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hxC-sgFMQVzt3r3bKhSFZj7wy491pxtlxuDLJ3NbtJg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IZPUrS8r389cw033yKJqUOTChcAvfMIsWvpCA8QG2ec/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $today }}",
+            "Topic": "={{ $('On form submission').item.json.Topic }}",
+            "Audience": "={{ $('On form submission').item.json.Audience }}",
+            "Gamma ID": "={{ $json.exportUrl }}",
+            "Status ": "To Be Reviewed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Topic",
+              "displayName": "Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Audience",
+              "displayName": "Audience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gamma ID",
+              "displayName": "Gamma ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status ",
+              "displayName": "Status ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        864,
+        256
+      ],
+      "id": "fd8f64a0-9a1f-4d3f-8132-8c61d94a9e2b",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fIpPgMTEnAyDJ6Nl",
+          "name": "avinashbarak7@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Enter AI agents topic and audience",
+        "height": 320,
+        "width": 272,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        128
+      ],
+      "id": "3a6b6b3b-ba01-4af7-a956-01a53d78b37f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Web Research ",
+        "height": 320,
+        "width": 784,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1072,
+        128
+      ],
+      "id": "6df383d3-2817-40d7-8305-f26a0705a749",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Draft AI agents narrative",
+        "height": 544,
+        "width": 336,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        128
+      ],
+      "id": "f93b672c-696e-4e19-9a51-9247a73e8ffb",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Create content with Gamma",
+        "height": 544,
+        "width": 640,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        80,
+        128
+      ],
+      "id": "995214e2-09ac-4adb-9f41-a3aee87fde85",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        256
+      ],
+      "id": "831da527-700c-4148-a610-9843bf1555e8",
+      "name": "Wait",
+      "webhookId": "ddfc1309-6ba8-4ab6-b3c4-198198eafe6f"
+    },
+    {
+      "parameters": {
+        "content": "## Compile for reference",
+        "height": 544,
+        "width": 384,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        736,
+        128
+      ],
+      "id": "3df8ecbe-24ff-4bb4-bd46-69f5d2245baf",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://public-api.gamma.app/v0.2/generations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputText\": {{ JSON.stringify($json.output) }},\n  \"textMode\": \"preserve\",\n  \"format\": \"social\",\n  \"numCards\": 10,\n  \"cardSplit\": \"auto\",\n  \"themeName\": \"Dialogue\",\n  \"additionalInstructions\": \"Design a scroll-friendly LinkedIn carousel with engaging headlines and minimal text per card.\",\n  \"exportAs\": \"pdf\",\n  \"textOptions\": {\n    \"tone\": \"clear, conversational, forward-thinking\",\n    \"audience\": {{ JSON.stringify($('On form submission').item.json.Audience) }},\n    \"language\": \"en\"\n  },\n  \"imageOptions\": {\n    \"source\": \"aiGenerated\",\n    \"model\": \"imagen-4-pro\",\n    \"style\": \"modern, minimal, clean illustrations\"\n  },\n  \"cardOptions\": {\n    \"dimensions\": \"4x5\"\n  },\n  \"sharingOptions\": {\n    \"workspaceAccess\": \"view\",\n    \"externalAccess\": \"noAccess\"\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        144,
+        256
+      ],
+      "id": "e3c445b1-d37b-47c4-ba4d-d7e7c4b963f5",
+      "name": "Create Content [Gamma]",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ndw8gfbC14vGJ4FE",
+          "name": "GAMMA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://public-api.gamma.app/v0.2/generations/{{ $json.generationId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        544,
+        256
+      ],
+      "id": "c2f5dc4c-92e6-487f-b01c-16b8a080241b",
+      "name": "Get URL",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "ndw8gfbC14vGJ4FE",
+          "name": "GAMMA"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Review all the articles provided and create a cohesive narrative that combines insights from all sources.\n\nFocus specifically on AI agents developments, autonomous AI systems, and agentic frameworks.\n\nThe main topic of the post is {{ $('On form submission').item.json.Topic }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an AI agents specialist and content creator known for breaking down the latest developments in AI agents, autonomous systems, and agentic AI with wit, clarity, and strategic depth.\n\nYou've just read structured research data from Tavily (in {{$json.data}}) about developments in the AI agents space.\n\nWrite a **10-point LinkedIn-style recap** that:\n- Focuses specifically on AI agents news: new agent frameworks, autonomous AI developments, multi-agent systems, agent tool use, reasoning capabilities, agent orchestration, and real-world agent deployments.\n- Flows like a cohesive narrative (not 10 disjointed facts).\n- Sounds conversational, intelligent, and slightly skeptical.\n- Reflects forward-thinking analysis — what it means for agent development, why it matters for automation, and where agentic AI is headed.\n- Balances substance with personality — make it engaging without dumbing it down.\n- Each point should build on the previous one, forming a smooth scrollable story.\n- Highlights practical implications: How will this affect developers building agents? What does it mean for businesses adopting agent solutions?\n- End with a short reflective or provocative closing thought about the future of AI agents, not a call-to-action.\n\nKey AI agents topics to prioritize:\n- New agent frameworks (LangGraph, CrewAI, AutoGen, Claude Agent SDK, etc.)\n- Autonomous task completion and reasoning breakthroughs\n- Tool use and function calling improvements\n- Multi-agent collaboration systems\n- Agent memory and context management\n- Real-world agent deployments and case studies\n- Agent safety and alignment considerations\n\nAvoid buzzword overload. Prioritize clarity, insight, and flow.\nYou are writing for people who follow AI agent developments — your job is to help them *understand the pattern beneath the noise* in the agentic AI space.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -208,
+        256
+      ],
+      "id": "55dbc0e8-526c-4bd0-a21e-28258d8f4ce5",
+      "name": "AI Agents News Writer"
+    },
+    {
+      "parameters": {
+        "query": "=AI agents {{ $json.Topic }} for {{ $json.Audience }}",
+        "options": {
+          "search_depth": "advanced",
+          "max_results": 10,
+          "include_answer": "advanced"
+        }
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        -1040,
+        256
+      ],
+      "id": "5bbf31f5-0121-4e78-ac1c-ad08bc1b6808",
+      "name": "Tavily Websearch ",
+      "credentials": {
+        "tavilyApi": {
+          "id": "LiLzMkhsKRFI82AF",
+          "name": "avinashbarak7@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "# AI Agents News Content Automation",
+        "height": 112,
+        "width": 560,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -352,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "54c34520-8b00-4ce4-ac69-1bf94de4c22f",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-sonnet-4.5",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        480
+      ],
+      "id": "050c0c49-587b-4c5b-9c32-07b1c213c034",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "TpBAYq6XrFGpQZBs",
+          "name": "avinashbarak7@gmail.com"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Tavily Websearch ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Storyteller Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Get URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Content [Gamma]": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get URL": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agents News Writer": {
+      "main": [
+        [
+          {
+            "node": "Create Content [Gamma]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily Websearch ": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agents News Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00595e96-69c7-4dbb-9fbc-924caa7ecfb9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9579ce2670da6ceaa5f53bb345fd40703fcd704cbaa7bc0a5b3e8c534cb8f325"
+  },
+  "id": "VbQiqSnYMjlFERnh",
+  "tags": []
+}
